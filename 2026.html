@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reiseplanung Oktober 2025 – 4 Optionen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+:root {
+  --bg: #f8f6f2;
+  --surface: #ffffff;
+  --surface2: #f2f0ec;
+  --border: rgba(0,0,0,0.10);
+  --border-strong: rgba(0,0,0,0.18);
+  --text: #1a1816;
+  --text-muted: #6b6560;
+  --text-faint: #a09890;
+  --accent: #c4733a;
+  --accent-light: #f5e8db;
+  --blue: #3a6fc4;
+  --blue-light: #dde8f5;
+  --green: #3a8c5a;
+  --green-light: #ddf0e5;
+  --amber: #b87a20;
+  --amber-light: #f5edda;
+  --red: #b83a3a;
+  --red-light: #f5dddd;
+  --purple: #6a3ab8;
+  --purple-light: #ece5f5;
+  --radius: 10px;
+  --radius-lg: 14px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 4px 16px rgba(0,0,0,0.05);
+  --shadow-hover: 0 2px 8px rgba(0,0,0,0.10), 0 8px 24px rgba(0,0,0,0.08);
+  --font-display: 'DM Serif Display', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ── HEADER ── */
+.site-header {
+  background: var(--text);
+  color: #fff;
+  padding: 2.5rem 2rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+.site-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 80% 50%, rgba(196,115,58,0.25) 0%, transparent 65%);
+  pointer-events: none;
+}
+.header-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+.header-kicker {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+.header-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: #fff;
+  margin-bottom: 0.75rem;
+}
+.header-meta {
+  display: flex;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: rgba(255,255,255,0.65);
+}
+.header-meta span::before { content: '· '; }
+.header-meta span:first-child::before { content: ''; }
+
+/* ── LAYOUT ── */
+.container { max-width: 960px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+/* ── TABS ── */
+.tabs-nav {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.tab-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  border: 1px solid var(--border-strong);
+  border-radius: 50px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  background: var(--surface);
+  color: var(--text-muted);
+  transition: all .18s;
+}
+.tab-btn:hover { background: var(--surface2); color: var(--text); }
+.tab-btn.active {
+  background: var(--text);
+  color: #fff;
+  border-color: var(--text);
+}
+.tab-btn .flag { font-size: 16px; }
+
+/* ── PANES ── */
+.pane { display: none; animation: fadeIn .25s ease; }
+.pane.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ── DEST HEADER ── */
+.dest-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+  flex-wrap: wrap;
+}
+.dest-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 3px 11px;
+  border-radius: 50px;
+  margin-bottom: 8px;
+}
+.badge-blue { background: var(--blue-light); color: var(--blue); }
+.badge-green { background: var(--green-light); color: var(--green); }
+.badge-amber { background: var(--amber-light); color: var(--amber); }
+.badge-purple { background: var(--purple-light); color: var(--purple); }
+
+.dest-title {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--text);
+}
+.dest-sub { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+.budget-pill {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  white-space: nowrap;
+  box-shadow: var(--shadow);
+}
+
+/* ── SUBTABS ── */
+.subtabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 1.5rem;
+  background: var(--surface2);
+  border-radius: 50px;
+  padding: 4px;
+  width: fit-content;
+}
+.subtab-btn {
+  padding: 6px 18px;
+  border: none;
+  border-radius: 50px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  background: transparent;
+  color: var(--text-muted);
+  transition: all .15s;
+}
+.subtab-btn.active { background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
+
+/* ── SUBPANES ── */
+.subpane { display: none; }
+.subpane.active { display: block; }
+
+/* ── GRID ── */
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; margin-bottom: 1.5rem; }
+
+/* ── CARDS ── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.5rem;
+  box-shadow: var(--shadow);
+}
+.card-title {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--text-faint);
+  margin-bottom: 12px;
+}
+
+/* ── SECTION LABEL ── */
+.section-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--text-faint);
+  margin: 1.75rem 0 .875rem;
+}
+
+/* ── PRICE ROWS ── */
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+.price-row:last-child { border-bottom: none; }
+.price-val { font-weight: 600; }
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0 0;
+  margin-top: 10px;
+  border-top: 2px solid var(--border-strong);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* ── PRO / CON ── */
+.pro-con { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pro, .con {
+  font-size: 12px;
+  padding: 7px 10px;
+  border-radius: var(--radius);
+  line-height: 1.4;
+}
+.pro { background: var(--green-light); color: var(--green); }
+.pro::before { content: '+ '; font-weight: 700; }
+.con { background: var(--red-light); color: var(--red); }
+.con::before { content: '– '; font-weight: 700; }
+
+/* ── LIST ITEMS ── */
+.list-item {
+  display: flex;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+.list-item:last-child { border-bottom: none; }
+.list-icon { color: var(--text-faint); font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+.list-name { font-weight: 500; }
+.list-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+/* ── HOTEL CARD ── */
+.hotel-card {
+  background: var(--surface2);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  border: 1px solid var(--border);
+}
+.hotel-name { font-size: 14px; font-weight: 600; }
+.hotel-meta { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
+.hotel-price { font-size: 13px; font-weight: 500; margin-top: 5px; color: var(--accent); }
+
+/* ── CHART ── */
+.chart-wrap { position: relative; width: 100%; height: 190px; margin-top: 6px; }
+
+/* ── TIP BOX ── */
+.tip-box {
+  background: var(--blue-light);
+  border-left: 3px solid var(--blue);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  font-size: 13px;
+  color: #1a2f4a;
+  margin-top: 1.25rem;
+  line-height: 1.6;
+}
+.tip-box.amber { background: var(--amber-light); border-color: var(--amber); color: #3a2a0a; }
+
+/* ── DAY PLAN ── */
+.day-grid { display: flex; flex-direction: column; gap: 10px; }
+.day-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: box-shadow .15s;
+}
+.day-card:hover { box-shadow: var(--shadow-hover); }
+.day-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  user-select: none;
+}
+.day-num {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-faint);
+  min-width: 72px;
+  flex-shrink: 0;
+}
+.day-title { font-size: 14px; font-weight: 600; color: var(--text); flex: 1; }
+.day-type {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 50px;
+  flex-shrink: 0;
+}
+.type-city { background: var(--blue-light); color: var(--blue); }
+.type-nature { background: var(--green-light); color: var(--green); }
+.type-relax { background: var(--amber-light); color: var(--amber); }
+.type-culture { background: var(--purple-light); color: var(--purple); }
+.type-transfer { background: var(--surface2); color: var(--text-muted); border: 1px solid var(--border); }
+.chevron {
+  color: var(--text-faint);
+  font-size: 12px;
+  transition: transform .2s;
+  flex-shrink: 0;
+}
+.chevron.open { transform: rotate(180deg); }
+
+.day-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0;
+}
+.day-body.collapsed { display: none; }
+.time-block {
+  padding: 14px 16px;
+  border-right: 1px solid var(--border);
+}
+.time-block:last-child { border-right: none; }
+.time-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--text-faint);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.time-label svg { width: 12px; height: 12px; }
+.time-item {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  padding-left: 10px;
+  border-left: 2px solid var(--border-strong);
+  margin-bottom: 3px;
+}
+.time-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+  padding-left: 10px;
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+
+/* ── COMPARE ── */
+.compare-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 1.5rem; }
+.comp-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+.comp-card.winner { border: 2px solid var(--green); }
+.comp-dest { font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+.comp-num { font-family: var(--font-display); font-size: 1.75rem; color: var(--text); }
+.comp-unit { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+.winner-tag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 600;
+  background: var(--green-light);
+  color: var(--green);
+  padding: 2px 8px;
+  border-radius: 50px;
+  margin-bottom: 6px;
+}
+
+.compare-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.compare-table th {
+  text-align: left;
+  padding: 9px 12px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--text-faint);
+  border-bottom: 1px solid var(--border-strong);
+  background: var(--surface2);
+}
+.compare-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  color: var(--text);
+}
+.compare-table tr:last-child td { border-bottom: none; }
+.compare-table tr:hover td { background: var(--surface2); }
+
+.tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 50px;
+  margin: 1px;
+}
+.tag-blue { background: var(--blue-light); color: var(--blue); }
+.tag-green { background: var(--green-light); color: var(--green); }
+.tag-amber { background: var(--amber-light); color: var(--amber); }
+.tag-red { background: var(--red-light); color: var(--red); }
+
+.rec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.rec-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1rem 1.25rem;
+  box-shadow: var(--shadow);
+}
+.rec-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--text-faint); margin-bottom: 8px; }
+.rec-text { font-size: 13px; color: var(--text); line-height: 1.6; }
+
+/* ── FOOTER ── */
+.site-footer {
+  text-align: center;
+  padding: 2rem;
+  font-size: 12px;
+  color: var(--text-faint);
+  border-top: 1px solid var(--border);
+  margin-top: 2rem;
+}
+
+@media (max-width: 600px) {
+  .day-body { grid-template-columns: 1fr; }
+  .time-block { border-right: none; border-bottom: 1px solid var(--border); }
+  .time-block:last-child { border-bottom: none; }
+  .pro-con { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-kicker">Reiseplanung 2025</div>
+    <h1 class="header-title">Wohin im Oktober?</h1>
+    <div class="header-meta">
+      <span>2 Personen</span>
+      <span>1.000 € / Person Budget</span>
+      <span>7 Tage · 1.–8. Oktober</span>
+      <span>ab Düsseldorf</span>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- TABS -->
+  <nav class="tabs-nav" role="tablist">
+    <button class="tab-btn active" onclick="show('nyc',this)" role="tab"><span class="flag">🗽</span> New York</button>
+    <button class="tab-btn" onclick="show('korfu',this)" role="tab"><span class="flag">🏛</span> Korfu</button>
+    <button class="tab-btn" onclick="show('tuerkei',this)" role="tab"><span class="flag">🌊</span> Türkei</button>
+    <button class="tab-btn" onclick="show('portugal',this)" role="tab"><span class="flag">🏰</span> Portugal</button>
+    <button class="tab-btn" onclick="show('compare',this)" role="tab"><span class="flag">⚖️</span> Vergleich</button>
+  </nav>
+
+  <!-- ═══════════════════ NEW YORK ═══════════════════ -->
+  <div id="pane-nyc" class="pane active" role="tabpanel">
+    <div class="dest-header">
+      <div>
+        <div class="dest-badge badge-blue">✈ Transatlantik · 1.–8. Oktober</div>
+        <div class="dest-title">New York City</div>
+        <div class="dest-sub">Sightseeing · 9/11 Museum · Streetfood · ESTA vorhanden</div>
+      </div>
+      <div class="budget-pill">ca. 770–970 € / Person</div>
+    </div>
+
+    <div class="subtabs">
+      <button class="subtab-btn active" onclick="showSub('nyc','info',this)">Übersicht</button>
+      <button class="subtab-btn" onclick="showSub('nyc','tage',this)">Tagesplan</button>
+    </div>
+
+    <div id="sub-nyc-info" class="subpane active">
+      <div class="grid2">
+        <div class="card">
+          <div class="card-title">Budget pro Person</div>
+          <div class="price-row"><span>Flug DUS → JFK (Hin+Rück)</span><span class="price-val">450–650 €</span></div>
+          <div class="price-row"><span>Unterkunft (Hyatt, 7 Nächte)</span><span class="price-val">Vorhanden</span></div>
+          <div class="price-row"><span>Transport (Subway, AirTrain)</span><span class="price-val">ca. 60 €</span></div>
+          <div class="price-row"><span>9/11 Museum Eintritt</span><span class="price-val">ca. 30 €</span></div>
+          <div class="price-row"><span>Essen & Streetfood (7 Tage)</span><span class="price-val">ca. 150 €</span></div>
+          <div class="price-row"><span>Aktivitäten & Sonstiges</span><span class="price-val">ca. 80 €</span></div>
+          <div class="total-row"><span>Gesamt ca.</span><span>770–970 €</span></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Klima – New York Oktober</div>
+          <div class="chart-wrap"><canvas id="chartNyc" aria-label="Klimadiagramm New York Jahresverlauf"></canvas></div>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <div class="card-title">Vor- & Nachteile</div>
+          <div class="pro-con" style="margin-top:4px">
+            <div class="pro">Einzigartiges Großstadterlebnis</div><div class="con">Hohe Lebenshaltungskosten</div>
+            <div class="pro">Goldener Herbst im Oktober</div><div class="con">Trinkgeld-Kultur (+15–20 %)</div>
+            <div class="pro">ESTA bereits vorhanden</div><div class="con">Langer Flug (~9 h) + Jetlag</div>
+            <div class="pro">Top Streetfood-Szene weltweit</div><div class="con">USD-Kurs abhängig</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Sehenswürdigkeiten</div>
+          <div class="list-item"><span class="list-icon">🏛</span><div><div class="list-name">9/11 Memorial & Museum</div><div class="list-sub">ca. 30 $ · Vorabticket empfohlen</div></div></div>
+          <div class="list-item"><span class="list-icon">🌳</span><div><div class="list-name">Central Park</div><div class="list-sub">Kostenlos · Herbstfarben im Oktober</div></div></div>
+          <div class="list-item"><span class="list-icon">🛤</span><div><div class="list-name">High Line & Chelsea Market</div><div class="list-sub">Kostenlos / günstig</div></div></div>
+          <div class="list-item"><span class="list-icon">🌉</span><div><div class="list-name">Brooklyn Bridge & DUMBO</div><div class="list-sub">Kostenlos · beste Fotokulisse</div></div></div>
+          <div class="list-item"><span class="list-icon">🔭</span><div><div class="list-name">Top of the Rock / One World</div><div class="list-sub">ca. 40–45 $ · grandiose Aussicht</div></div></div>
+        </div>
+      </div>
+
+      <div class="section-label">Hyatt Hotels in NYC</div>
+      <div class="hotel-card"><div class="hotel-name">Hyatt Grand Central New York ★★★★</div><div class="hotel-meta">109 East 42nd St · Midtown · direkt am Grand Central Terminal</div><div class="hotel-price">ca. 270–350 $/Nacht · zentrale Lage, exzellente Anbindung</div></div>
+      <div class="hotel-card"><div class="hotel-name">Hyatt Place NYC / Times Square ★★★★</div><div class="hotel-meta">350 W 39th St · Midtown West · nahe Penn Station</div><div class="hotel-price">ca. 200–300 $/Nacht · bester Preis-Leistungs-Hyatt in der Lage</div></div>
+      <div class="hotel-card"><div class="hotel-name">Dream Midtown by Hyatt ★★★★</div><div class="hotel-meta">210 W 55th St · Dachterrasse, Boutique-Stil</div><div class="hotel-price">ca. 220–280 $/Nacht · stilvolles Beaux-Arts-Hotel</div></div>
+      <div class="hotel-card"><div class="hotel-name">Hyatt Union Square New York ★★★★</div><div class="hotel-meta">134 Fourth Ave · Greenwich Village</div><div class="hotel-price">ca. 330–400 $/Nacht · Downtown-Feeling</div></div>
+      <div class="hotel-card"><div class="hotel-name">Hotel 50 Bowery by Hyatt ★★★★</div><div class="hotel-meta">50 Bowery · Chinatown/Lower Manhattan · Dachbar mit Skyline</div><div class="hotel-price">ca. 250–320 $/Nacht · nahe 9/11 Memorial</div></div>
+
+      <div class="section-label">Restaurants & Streetfood</div>
+      <div class="card">
+        <div class="list-item"><span class="list-icon">🥙</span><div><div class="list-name">Smorgasburg Brooklyn</div><div class="list-sub">Größter Streetfood-Markt · Sa/So · Williamsburg & Prospect Park</div></div></div>
+        <div class="list-item"><span class="list-icon">🌯</span><div><div class="list-name">Halal Guys (diverse Standorte)</div><div class="list-sub">NYC-Kultstatus · Gyro & Hähnchen-Bowl ab 8 $</div></div></div>
+        <div class="list-item"><span class="list-icon">🍜</span><div><div class="list-name">Chelsea Market Food Hall</div><div class="list-sub">75 9th Ave · gehobenes Streetfood-Konzept</div></div></div>
+        <div class="list-item"><span class="list-icon">🥪</span><div><div class="list-name">Katz's Delicatessen</div><div class="list-sub">Legendäres Pastrami-Sandwich seit 1888 · Lower East Side</div></div></div>
+        <div class="list-item"><span class="list-icon">🍜</span><div><div class="list-name">Xi'an Famous Foods</div><div class="list-sub">Nudelgerichte, scharf & günstig · mehrere Standorte</div></div></div>
+      </div>
+      <div class="tip-box">💡 <strong>Oktober-Tipp:</strong> NYC im Oktober ist ideal – 14–19 °C, Herbstblätter im Central Park, Halloween-Stimmung ab Mitte Oktober. Flüge früh buchen (Direktflug mit Condor ab DUS möglich).</div>
+    </div>
+
+    <div id="sub-nyc-tage" class="subpane">
+      <div class="tip-box" style="margin-bottom:1.5rem">📅 <strong>Reisezeitraum:</strong> Mi. 1. Oktober (Abflug abends DUS) – Mi. 8. Oktober. Flugdauer ca. 9 h → Ankunft JFK Do. morgens. Zeitzone: –6 h gegenüber Deutschland.</div>
+      <div class="day-grid">
+
+        <div class="day-card">
+          <div class="day-header" onclick="toggleDay(this)">
+            <span class="day-num">Mi. 1. Okt.</span><span class="day-title">Anreise & Abflug</span>
+            <span class="day-type type-transfer">Transfer</span><span class="chevron open">▾</span>
+          </div>
+          <div class="day-body">
+            <div class="time-block"><div class="time-label">☀ Vormittag</div><div class="time-item">Abreise vorbereiten</div><div class="time-sub">Letzte Packsachen, Fahrt DUS</div></div>
+            <div class="time-block"><div class="time-label">🕐 Nachmittag</div><div class="time-item">Check-in Flughafen DUS</div><div class="time-sub">Abflug ca. 14–17 Uhr</div></div>
+            <div class="time-block"><div class="time-label">🌙 Abend</div><div class="time-item">An Bord Richtung JFK</div><div class="time-sub">Flugzeit ~9 h · Ankunft Do. früh</div></div>
+          </div>
+        </div>
+
+        <div class="day-card">
+          <div class="day-header" onclick="toggleDay(this)">
+            <span class="day-num">Do. 2. Okt.</span><span class="day-title">Ankommen & Lower Manhattan</span>
+            <span class="day-type type-city">Sightseeing</span><span class="chevron open">▾</span>
+          </div>
+          <div class="day-body">
+            <div class="time-block"><div class="time-label">☀ Vormittag</div><div class="time-item">Ankunft JFK → Hotel</div><div class="time-sub">AirTrain + Subway · Check-in · kurze Pause</div></div>
+            <div class="time-block"><div class="time-label">🕐 Nachmittag</div><div class="time-item">9/11 Memorial & Museum</div><div class="time-sub">Ticket vorab buchen · ca. 2–3 h · emotional einplanen</div><div class="time-item">Battery Park</div><div class="time-sub">Blick auf Statue of Liberty</div></div>
+            <div class="time-block"><div class="time-label">🌙 Abend</div><div class="time-item">Streetfood Lower East Side</div><div class="time-sub">Katz's Deli oder Xi'an Foods · früh schlafen wegen Jetlag</div></div>
+          </div>
+        </div>
+
+        <div class="day-card">
+          <div class="day-header" onclick="toggleDay(this)">
+            <span class="day-num">Fr. 3. Okt.</span><span class="day-title">Midtown & Times Square</span>
+            <span class="day-type type-city">Sightseeing</span><span class="chevron open">▾</span>
+          </div>
+          <div class="day-body">
+            <div class="time-block"><div class="time-label">☀ Vormittag</div><div class="time-item">Top of the Rock</div><div class="time-sub">Rockefeller Center · morgens wenig Andrang · ca. 40 $ · Skyline-Panorama</div></div>
+            <div class="time-block"><div class="time-label">🕐 Nachmittag</div><div class="time-item">5th Avenue & Midtown</div><div class="time-sub">St. Patrick's · Bryant Park · NY Public Library · Times Square</div></div>
+            <div class="time-block"><div class="time-label">🌙 Abend</div><div class="time-item">Chelsea Market & High Line</div><div class="time-sub">Abendessen im Market · High Line abends beleuchtet</div></div>
+          </div>
+        </div>
+
+        <div class="day-card">
+          <div class="day-header" onclick="toggleDay(this)">
+            <span class="day-num">Sa. 4. Okt.</span><span class="day-title">Brooklyn & Smorgasburg</span>
+            <span class="day-type type-nature">Streetfood</span><span class="chevron open">▾</span>
+          </div>
+          <div class="day-body">
+            <div class="time-block"><div class="time-label">☀ Vormittag</div><div class="time-item">Smorgasburg Williamsburg</div><div class="time-sub">Sa. 11–18 Uhr · East River State Park · riesige Streetfood-Auswahl</div></div>
+            <div class="time-block"><div class="time-label">🕐 Nachmittag</div><div class="time-item">Brooklyn Bridge zu Fuß</div><div class="time-sub">DUMBO-Viertel · ikonisches Fotomotiv · Brooklyn Bridge Park</div></div>
+            <div class="time-block"><div class="time-label">🌙 Abend</div><div class="time-item">Abendessen Brooklyn Heights</div><div class="time-sub">Viele Restaurants & Bars im Viertel</div></div>
+          </div>
+        </div>
+
+        <div class="day-card">
+          <div class="day-header" onclick="toggleDay(this)">
+            <span class="day-num">So. 5. Okt.</span><span class="day-title">Central Park & Upper Manhattan</span>
+            <span class="day-type type-nature">Natur & Kultur</span><span class="chevron open">▾</span>
+          </div>
+          <div class="day-body">
+            <div class="time-block"><div class="time-label">☀ Vormittag</div><div class="time-item">Central Park</div><div class="time-sub">Herbstfarben · Bethesda Fountain · Bow Bridge · kostenlos</div></div>
+            <div class="time-block"><div class="time-label">🕐 Nachmittag</div><div class="time-item">Metropolitan Museum of Art</div><div class="time-sub">ca. 30 $ · 2–3 h mindestens · Guggenheim optional</div></div>
+            <div class="time-block"><div class="time-label">🌙 Abend</div><div class="time-item">Abendessen Upper West Side</div><div class="time-sub">Zahlreiche Restaurants rund um den Park</div></div>
+          </div>
+        </div>
+
+        <div class="day-card">
+          <div class="day-header" onclick="toggleDay(this)">
+            <span class="day-num">Mo. 6. Okt.</span><span class="day-title">Greenwich Village & SoHo</span>
+            <span class="day-type type-culture">Kultur & Shopping</span><span class="chevron open">▾</span>
+          </div>
+          <div class="day-body">
+            <div class="time-block"><div class="time-label">☀ Vormittag</div><div class="time-item">Greenwich Village</div><div class="time-sub">Washington Square Park · historische Brownstones · gemütliches Café</div></div>
+            <div class="time-block"><div class="time-label">🕐 Nachmittag</div><div class="time-item">SoHo, Nolita, Little Italy</div><div class="time-sub">Boutiques · Galerien · Street Art · Chinatown</div></div>
+            <div class="time-block"><div class="time-label">🌙 Abend</div><div class="time-item">Halal Guys oder Joe's Pizza</div><div class="time-sub">Kult-Streetfood für unter 15 $ · perfekter NYC-Abend</div></div>
+          </div>
+        </div>
+
+        <div class="day-card">
+          <div class="day-header" onclick="toggleDay(this)">
+            <span class="day-num">Di. 7. Okt.</span><span class="day-title">One World & Governors Island</span>
+            <span class="day-type type-city">Highlights</span><span class="chevron open">▾</span>
+          </div>
+          <div class="day-body">
+            <div class="time-block"><div class="time-label">☀ Vormittag</div><div class="time-item">One World Observatory</div><div class="time-sub">Morgens wenig Andrang · ca. 45 $ · 100. Etage</div></div>
+            <div class="time-block"><div class="time-label">🕐 Nachmittag</div><div class="time-item">Governors Island</div><div class="time-sub">Nur Oktober-Anfang offen · Fähre kostenlos Di–Fr · Skyline-Blick</div></div>
+            <div class="time-block"><div class="time-label">🌙 Abend</div><div class="time-item">Abschlussabend East Village</div><div class="time-sub">Koffer packen · Lieblingsrestaurant nochmal besuchen</div></div>
+          </div>
+        </div>
+
+        <div class="day-card">
+          <div class="day-header" onclick="toggleDay(this)">
+            <span class="day-num">Mi. 8. Okt.</span><span class="day-title">Rückreise nach Düsseldorf</span>
+            <span class="day-type type-transfer">Transfer</span><span class="chevron open">▾</span>
+          </div>
+          <div class="day-body">
+            <div class="time-block"><div class="time-label">☀ Früh</div><div class="time-item">Check-out Hotel</div><div class="time-sub">Gepäck · Frühstück</div></div>
+            <div class="time-block"><div class="time-label">🕐 Vormittag</div><div class="time-item">Transfer JFK via AirTrain</div><div class="time-sub">3 h vor Abflug einplanen</div></div>
+            <div class="time-block"><div class="time-label">🌙 Ankunft</div><div class="time-item">Ankunft DUS am Abend</div><div class="time-sub">Flug ~9 h · Zeitverschiebung +6 h</div></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ KORFU ═══════════════════ -->
+  <div id="pane-korfu" class="pane" role="tabpanel">
+    <div class="dest-header">
+      <div>
+        <div class="dest-badge badge-green">🌊 Griechenland · 1.–7. Oktober</div>
+        <div class="dest-title">Korfu</div>
+        <div class="dest-sub">Entspannung · Kultur · UNESCO-Altstadt · kein Visum nötig</div>
+      </div>
+      <div class="budget-pill">ca. 610–880 € / Person</div>
+    </div>
+    <div class="subtabs">
+      <button class="subtab-btn active" onclick="showSub('korfu','info',this)">Übersicht</button>
+      <button class="subtab-btn" onclick="showSub('korfu','tage',this)">Tagesplan</button>
+    </div>
+    <div id="sub-korfu-info" class="subpane active">
+      <div class="grid2">
+        <div class="card">
+          <div class="card-title">Budget pro Person</div>
+          <div class="price-row"><span>Flug DUS → CFU (Hin+Rück)</span><span class="price-val">80–200 €</span></div>
+          <div class="price-row"><span>Unterkunft 7 Nächte</span><span class="price-val">200–350 €</span></div>
+          <div class="price-row"><span>Transfer / Mietwagen anteilig</span><span class="price-val">ca. 70 €</span></div>
+          <div class="price-row"><span>Essen & Restaurants</span><span class="price-val">ca. 150 €</span></div>
+          <div class="price-row"><span>Eintrittsgelder / Ausflüge</span><span class="price-val">ca. 60 €</span></div>
+          <div class="price-row"><span>Sonstiges</span><span class="price-val">ca. 50 €</span></div>
+          <div class="total-row"><span>Gesamt ca.</span><span>610–880 €</span></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Klima – Korfu Oktober</div>
+          <div class="chart-wrap"><canvas id="chartKorfu" aria-label="Klimadiagramm Korfu Jahresverlauf"></canvas></div>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <div class="card-title">Vor- & Nachteile</div>
+          <div class="pro-con" style="margin-top:4px">
+            <div class="pro">Günstigste Flüge (Direktflug ~2,5 h)</div><div class="con">Oktober: Regen nimmt zu</div>
+            <div class="pro">Kaum Touristen – Nebensaison</div><div class="con">Manche Betriebe schließen</div>
+            <div class="pro">Warmes Meer noch möglich (23 °C)</div><div class="con">Eingeschränktes Nachtleben</div>
+            <div class="pro">Preiswert vor Ort</div><div class="con">Unterkunft aus Budget</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Sehenswürdigkeiten</div>
+          <div class="list-item"><span class="list-icon">🏛</span><div><div class="list-name">Korfu-Altstadt (UNESCO)</div><div class="list-sub">Venezianische Architektur · kostenlos</div></div></div>
+          <div class="list-item"><span class="list-icon">🏰</span><div><div class="list-name">Alte & Neue Festung</div><div class="list-sub">ca. 6 € Eintritt</div></div></div>
+          <div class="list-item"><span class="list-icon">🏛</span><div><div class="list-name">Achilleion-Palast</div><div class="list-sub">Sommerresidenz Sissis · ca. 10 €</div></div></div>
+          <div class="list-item"><span class="list-icon">🌊</span><div><div class="list-name">Canal d'Amour (Sidari)</div><div class="list-sub">Bizarre Felsformationen & türkises Wasser</div></div></div>
+          <div class="list-item"><span class="list-icon">🏖</span><div><div class="list-name">Paleokastritsa & Agios Gordios</div><div class="list-sub">Schönste Strände der Insel</div></div></div>
+        </div>
+      </div>
+      <div class="section-label">Unterkünfte</div>
+      <div class="hotel-card"><div class="hotel-name">Kontokali Bay Resort & Spa ★★★★★</div><div class="hotel-meta">Kontokali · 5 km von der Altstadt · Meerblick</div><div class="hotel-price">ca. 90–130 € / Nacht im Oktober</div></div>
+      <div class="hotel-card"><div class="hotel-name">Mayor Mon Repos Palace ★★★★</div><div class="hotel-meta">Garítsa · ruhige Lage, gehobene Ausstattung</div><div class="hotel-price">ca. 70–110 € / Nacht</div></div>
+      <div class="hotel-card"><div class="hotel-name">Airbnb / Ferienwohnung</div><div class="hotel-meta">Korfu-Stadt oder Paleokastritsa</div><div class="hotel-price">ca. 50–80 € / Nacht (Gesamtpreis 2 Personen)</div></div>
+      <div class="section-label">Restaurants & Tavernas</div>
+      <div class="card">
+        <div class="list-item"><span class="list-icon">🍽</span><div><div class="list-name">To Tavernaki tis Marinas</div><div class="list-sub">Authentische griechische Küche · Altstadt · Hauptgericht ~12 €</div></div></div>
+        <div class="list-item"><span class="list-icon">🍽</span><div><div class="list-name">Etrusco</div><div class="list-sub">Gehobenes Restaurant · griech.-ital. Fusion · Kato Korakiana</div></div></div>
+        <div class="list-item"><span class="list-icon">🍽</span><div><div class="list-name">Rouvas</div><div class="list-sub">Traditionelle Küche · preiswert · Korfu-Stadt</div></div></div>
+        <div class="list-item"><span class="list-icon">🐟</span><div><div class="list-name">Taverna Dolfin (Benitses)</div><div class="list-sub">Frischer Fisch direkt am Hafen</div></div></div>
+      </div>
+      <div class="tip-box">💡 <strong>Oktober-Tipp:</strong> Anfang Oktober noch ~22 °C, Meer ca. 23 °C. Mietwagen unbedingt mieten (ÖPNV sehr eingeschränkt). Anfang Oktober buchen – Regen steigt ab Mitte Oktober.</div>
+    </div>
+    <div id="sub-korfu-tage" class="subpane">
+      <div class="tip-box amber" style="margin-bottom:1.5rem">🚗 <strong>Mietwagen empfohlen:</strong> Am Flughafen Kleinwagen mieten (ca. 25–35 €/Tag). Unverzichtbar für Strände & Ausflüge.</div>
+      <div class="day-grid">
+        <div class="day-card"><div class="day-header" onclick="toggleDay(this)"><span class="day-num">Mi. 1. Okt.</span><span class="day-title">Anreise & Korfu-Stadt</span><span class="day-type type-transfer">Transfer</span><span class="chevron open">▾</span></div><div class="day-body"><div class="time-block"><div class="time-label">☀ Vormittag</div><div class="time-item">Abflug DUS → CFU</div><div class="time-sub">Direktflug ~2,5 h · Ankunft mittags</div></div><div class="time-block"><div class="time-label">🕐 Nachmittag</div><div class="time-item">Check-in & Mietwagen</div><div class="time-sub">Unterkunft beziehen · Grundversorgung einkaufen</div></div><div class="time-block"><div class="time-label">🌙 Abend</div><div class="time-item">Erster Abend Altstadt</div><div class="time-sub">Spaziergang Spianada-Platz · Taverna zum Ankommen</div></div></div></div>
+        <div class="day-card"><div class="day-header" onclick="toggleDay(this)"><span class="day-num">Do. 2. Okt.</span><span class="day-title">Altstadt & Festungen</span><span class="day-type type-culture">Kultur</span><span class="chevron open">▾</span></div><div class="day-body"><div class="time-block"><div class="time-label">☀ Vormittag</div><div class="time-item">UNESCO-Altstadt erkunden</div><div class="time-sub">Schmale Gassen · venezianische Fassaden · Liston-Promenade</div></div><div class="time-block"><div class="time-label">🕐 Nachmittag</div><div class="time-item">Alte & Neue Festung</div><div class="time-sub">ca. 6 € · Blick über die Stadt · Labyrinth-Gänge</div></div><div class="time-block"><div class="time-label">🌙 Abend</div><div class="time-item">To Tavernaki tis Marinas</div><div class="time-sub">Abendessen in der Altstadt · lokale Küche</div></div></div></div>
+        <div class="day-card"><div class="day-header" onclick="toggleDay(this)"><span class="day-num">Fr. 3. Okt.</span><span class="day-title">Paleokastritsa & Strände</span><span class="day-type type-nature">Natur</span><span class="chevron open">▾</span></div><div class="day-body"><div class="time-block"><div class="time-label">☀ Vormittag</div><div class="time-item">Paleokastritsa</div><div class="time-sub">Schönste Bucht Korfus · klares Wasser · noch warm genug</div></div><div class="time-block"><div class="time-label">🕐 Nachmittag</div><div class="time-item">Kloster Paleokastritsa</div><div class="time-sub">Über der Bucht gelegen · atemberaubend · kostenlos</div><div class="time-item">Agios Gordios Strand</div><div class="time-sub">Auf dem Rückweg · langer Sandstrand</div></div><div class="time-block"><div class="time-label">🌙 Abend</div><div class="time-item">Abendessen Rouvas</div><div class="time-sub">Günstig & authentisch · Korfu-Stadt</div></div></div></div>
+        <div class="day-card"><div class="day-header" onclick="toggleDay(this)"><span class="day-num">Sa. 4. Okt.</span><span class="day-title">Achilleion & Südinsel</span><span class="day-type type-culture">Kultur</span><span class="chevron open">▾</span></div><div class="day-body"><div class="time-block"><div class="time-label">☀ Vormittag</div><div class="time-item">Achilleion-Palast</div><div class="time-sub">Sommerresidenz Sissis · ca. 10 € · Gärten & Museum</div></div><div class="time-block"><div class="time-label">🕐 Nachmittag</div><div class="time-item">Benitses & Moraitika</div><div class="time-sub">Ruhige Hafenorte im Süden · Taverna Dolfin · frischer Fisch</div></div><div class="time-block"><div class="time-label">🌙 Abend</div><div class="time-item">Sonnenuntergang Kanoni</div><div class="time-sub">Blick auf Mausimeer mit Kirchlein · Foto-Highlight Korfus</div></div></div></div>
+        <div class="day-card"><div class="day-header" onclick="toggleDay(this)"><span class="day-num">So. 5. Okt.</span><span class="day-title">Nordinsel & Canal d'Amour</span><span class="day-type type-nature">Natur</span><span class="chevron open">▾</span></div><div class="day-body"><div class="time-block"><div class="time-label">☀ Vormittag</div><div class="time-item">Sidari & Canal d'Amour</div><div class="time-sub">Bizarre Sandsteinfelsen · türkises Wasser · Nordwestspitze</div></div><div class="time-block"><div class="time-label">🕐 Nachmittag</div><div class="time-item">Roda & Acharavi</div><div class="time-sub">Ruhige Nordküstenstrände · Café-Pause im Ort</div></div><div class="time-block"><div class="time-label">🌙 Abend</div><div class="time-item">Kassiopi</div><div class="time-sub">Hübsches Nordküsten-Dorf · Hafen · Meeresfrüchte</div></div></div></div>
+        <div class="day-card"><div class="day-header" onclick="toggleDay(this)"><span class="day-num">Mo. 6. Okt.</span><span class="day-title">Freier Tag & Entspannung</span><span class="day-type type-relax">Relax</span><span class="chevron open">▾</span></div><div class="day-body"><div class="time-block"><div class="time-label">☀ Vormittag</div><div class="time-item">Lieblingsstrand nochmal</div><div class="time-sub">Freier Morgen · Baden · Lesen</div></div><div class="time-block"><div class="time-label">🕐 Nachmittag</div><div class="time-item">Souvenirs & Olivenöl</div><div class="time-sub">Lokale Delikatessen-Shops in der Altstadt</div></div><div class="time-block"><div class="time-label">🌙 Abend</div><div class="time-item">Abschlussabend Etrusco</div><div class="time-sub">Gehobenes Restaurant · Reservierung empfohlen</div></div></div></div>
+        <div class="day-card"><div class="day-header" onclick="toggleDay(this)"><span class="day-num">Di. 7. Okt.</span><span class="day-title">Rückreise nach Düsseldorf</span><span class="day-type type-transfer">Transfer</span><span class="chevron open">▾</span></div><div class="day-body"><div class="time-block"><div class="time-label">☀ Früh</div><div class="time-item">Check-out & Mietwagen rückgeben</div><div class="time-sub">Frühstück · Transfer Flughafen</div></div><div class="time-block"><div class="time-label">🕐 Vormittag</div><div class="time-item">Abflug CFU → DUS</div><div class="time-sub">Direktflug ~2,5 h</div></div><div class="time-block"><div class="time-label">🌙 Ankunft</div><div class="time-item">Ankunft Düsseldorf mittags</div><div class="time-sub">Kein Jetlag · direkt zuhause ankommen</div></div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ TÜRKEI ═══════════════════ -->
+  <div id="pane-tuerkei" class="pane" role="tabpanel">
+    <div class="dest-header">
+      <div>
+        <div class="dest-badge badge-amber">☀ All Inclusive · 1.–8. Oktober</div>
+        <div class="dest-title">Türkei – Antalya-Riviera</div>
+        <div class="dest-sub">Entspannung · All Inclusive · Belek / Side / Alanya · kein Visum nötig</div>
+      </div>
+      <div class="budget-pill">ca. 670–950 € / Person</div>
+    </div>
+    <div class="subtabs">
+      <button class="subtab-btn active" onclick="showSub('tuerkei','info',this)">Übersicht</button>
+      <button class="subtab-btn" onclick="showSub('tuerkei','tage',this)">Tagesplan</button>
+    </div>
+    <div id="sub-tuerkei-info" class="subpane active">
+      <div class="grid2">
+        <div class="card">
+          <div class="card-title">Budget pro Person</div>
+          <div class="price-row"><span>Flug DUS → AYT (Hin+Rück)</span><span class="price-val">120–250 €</span></div>
+          <div class="price-row"><span>AI-Hotel 7 Nächte (4★)</span><span class="price-val">400–550 €</span></div>
+          <div class="price-row"><span>Transfer Hotel</span><span class="price-val">ca. 20 €</span></div>
+          <div class="price-row"><span>Ausflüge (optional)</span><span class="price-val">ca. 60 €</span></div>
+          <div class="price-row"><span>Getränke außerhalb / Trinkgeld</span><span class="price-val">ca. 30 €</span></div>
+          <div class="price-row"><span>Souvenirs / Sonstiges</span><span class="price-val">ca. 40 €</span></div>
+          <div class="total-row"><span>Gesamt ca.</span><span>670–950 €</span></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Klima – Antalya Oktober</div>
+          <div class="chart-wrap"><canvas id="chartTuerkei" aria-label="Klimadiagramm Antalya Jahresverlauf"></canvas></div>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <div class="card-title">Vor- & Nachteile</div>
+          <div class="pro-con" style="margin-top:4px">
+            <div class="pro">All Inclusive – maximale Entspannung</div><div class="con">Wenig kulturelle Tiefe am Resort</div>
+            <div class="pro">Günstigster Gesamtpreis</div><div class="con">„Bettenburg"-Charakter möglich</div>
+            <div class="pro">Hervorragendes Oktober-Klima (25 °C)</div><div class="con">Touristische Massenware</div>
+            <div class="pro">Direktflug ~3,5 h, kein Visum</div><div class="con">Wenig individuelle Planung</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Ausflüge & Highlights</div>
+          <div class="list-item"><span class="list-icon">🏛</span><div><div class="list-name">Aspendos (antikes Theater)</div><div class="list-sub">Besterhaltenes Amphitheater der Antike · ca. 25 km</div></div></div>
+          <div class="list-item"><span class="list-icon">💧</span><div><div class="list-name">Düden-Wasserfall</div><div class="list-sub">Direkt ins Meer fallend · kostenlos</div></div></div>
+          <div class="list-item"><span class="list-icon">🏙</span><div><div class="list-name">Antalya Altstadt Kaleiçi</div><div class="list-sub">Osmanische Häuser · Hadrianstor · Tagestour</div></div></div>
+          <div class="list-item"><span class="list-icon">⛵</span><div><div class="list-name">Bootsausflug / Tauchen</div><div class="list-sub">Blaue Lagune · ab ca. 30 € pp</div></div></div>
+          <div class="list-item"><span class="list-icon">🛍</span><div><div class="list-name">Side Altstadt & Markt</div><div class="list-sub">Historische Ruinen mitten in Touristenmeile</div></div></div>
+        </div>
+      </div>
+      <div class="section-label">Hotel-Empfehlungen All Inclusive</div>
+      <div class="hotel-card"><div class="hotel-name">Regnum Carya Golf & Spa Resort ★★★★★ – Belek</div><div class="hotel-meta">Luxus-AI · Private Beach · mehrere Pools · Golfplatz</div><div class="hotel-price">ca. 160–220 € / Nacht (2P AI) im Oktober</div></div>
+      <div class="hotel-card"><div class="hotel-name">Crystal Waterworld Resort ★★★★★ – Belek</div><div class="hotel-meta">Riesige Wasserpark-Anlage · Ultra AI · familiär</div><div class="hotel-price">ca. 120–170 € / Nacht (2P AI)</div></div>
+      <div class="hotel-card"><div class="hotel-name">Justiniano Club Alanya ★★★★ – Alanya</div><div class="hotel-meta">Direkt am Strand · sehr gutes Preis-Leistungs-Verhältnis</div><div class="hotel-price">ca. 80–110 € / Nacht (2P AI)</div></div>
+      <div class="tip-box amber">💡 <strong>Oktober-Tipp:</strong> Bestes Klima der Riviera – 25 °C, viel Sonne, warmes Meer. AI-Hotels im Oktober 20–30 % günstiger als im August. Frühbuchen lohnt!</div>
+    </div>
+    <div id="sub-tuerkei-tage" class="subpane">
+      <div class="tip-box amber" style="margin-bottom:1.5rem">☀ <strong>AI-Philosophie:</strong> Kein strikter Plan – die Woche gehört euch. Nachfolgend ein lockerer Rhythmus als Orientierung. Alles optional.</div>
+      <div class="day-grid">
+        <div class="day-card"><div class="day-header" onclick="toggleDay(this)"><span class="day-num">Mi. 1. Okt.</span><span class="day-title">Anreise & Ankommen</span><span class="day-type type-relax">Ankommen</span><span class="chevron open">▾</span></div><div class="day-body"><div class="time-block"><div class="time-label">☀ Vormittag</div><div class="time-item">Abflug DUS → AYT</div><div class="time-sub">Direktflug ~3,5 h · Abflug morgens empfohlen</div></div><div class="time-block"><div class="time-label">🕐 Nachmittag</div><div class="time-item">Transfer & Check-in Hotel</div><div class="time-sub">Shuttle vom Flughafen · erste Erkundung Anlage · Pool</div></div><div class="time-block"><div class="time-label">🌙 Abend</div><div class="time-item">Erstes AI-Dinner</div><div class="time-sub">Ankommen · Gläschen Wein · früh schlafen</div></div></div></div>
+        <div class="day-card"><div class="day-header" onclick="toggleDay(this)"><span class="day-num">Do.–Fr. 2.–3. Okt.</span><span class="day-title">Pure Erholung am Resort</span><span class="day-type type-relax">Relax</span><span class="chevron open">▾</span></div><div class="day-body"><div class="time-block"><div class="time-label">☀ Vormittag</div><div class="time-item">Strandliege & Meer</div><div class="time-sub">25 °C Luft, 25 °C Wasser · Wasserpark oder ruhiger Hotelstrand</div></div><div class="time-block"><div class="time-label">🕐 Nachmittag</div><div class="time-item">Pool & Spa</div><div class="time-sub">AI-Mittagessen · Siesta · Massage optional (~30–40 €)</div></div><div class="time-block"><div class="time-label">🌙 Abend</div><div class="time-item">AI Dinner & Bar</div><div class="time-sub">Abendbuffet · Cocktails · Abendshow je nach Hotel</div></div></div></div>
+        <div class="day-card"><div class="day-header" onclick="toggleDay(this)"><span class="day-num">Sa. 4. Okt.</span><span class="day-title">Ausflug Antalya Altstadt (optional)</span><span class="day-type type-culture">Ausflug</span><span class="chevron open">▾</span></div><div class="day-body"><div class="time-block"><div class="time-label">☀ Vormittag</div><div class="time-item">Transfer Antalya Kaleiçi</div><div class="time-sub">Taxi oder organisierter Transfer · ca. 30–60 min je nach Hotel-Lage</div></div><div class="time-block"><div class="time-label">🕐 Nachmittag</div><div class="time-item">Altstadt erkunden</div><div class="time-sub">Hadrianstor · Hafen · Düden-Wasserfall · Basar-Shopping</div></div><div class="time-block"><div class="time-label">🌙 Abend</div><div class="time-item">Rückfahrt & AI Abendessen</div><div class="time-sub">Oder lokales Restaurant in Antalya (Kaleiçi Lokantaları ~10 € pp)</div></div></div></div>
+        <div class="day-card"><div class="day-header" onclick="toggleDay(this)"><span class="day-num">So. 5. Okt.</span><span class="day-title">Bootsausflug (optional)</span><span class="day-type type-nature">Ausflug</span><span class="chevron open">▾</span></div><div class="day-body"><div class="time-block"><div class="time-label">☀ Ganzer Tag</div><div class="time-item">Bootstour entlang der Küste</div><div class="time-sub">Blaue Lagunen · Buchten · Schnorcheln · ca. 30–50 € pp · vor Ort buchbar</div></div><div class="time-block"><div class="time-label">🕐 Alternativ</div><div class="time-item">Einfach nichts tun</div><div class="time-sub">Strandtag · Buch lesen · AI-Mittagessen · Nachmittagsschlaf</div></div><div class="time-block"><div class="time-label">🌙 Abend</div><div class="time-item">AI Dinner</div><div class="time-sub">Entspannter Urlaubsabend</div></div></div></div>
+        <div class="day-card"><div class="day-header" onclick="toggleDay(this)"><span class="day-num">Mo.–Di. 6.–7. Okt.</span><span class="day-title">Letzte Relaxtage</span><span class="day-type type-relax">Relax</span><span class="chevron open">▾</span></div><div class="day-body"><div class="time-block"><div class="time-label">☀ Vormittag</div><div class="time-item">Strand & Frühschwimmen</div><div class="time-sub">Oktober-Sonne optimal nutzen · kein Hochsommer-Gedränge</div></div><div class="time-block"><div class="time-label">🕐 Nachmittag</div><div class="time-item">Letzter Ausflug oder Spa</div><div class="time-sub">Side Altstadt (ca. 45 min) oder einfach am Pool bleiben</div></div><div class="time-block"><div class="time-label">🌙 Abend</div><div class="time-item">Abschlussabend & Koffer packen</div><div class="time-sub">AI Dinner · letztes Glas am Meer</div></div></div></div>
+        <div class="day-card"><div class="day-header" onclick="toggleDay(this)"><span class="day-num">Mi. 8. Okt.</span><span class="day-title">Rückreise nach Düsseldorf</span><span class="day-type type-transfer">Transfer</span><span class="chevron open">▾</span></div><div class="day-body"><div class="time-block"><div class="time-label">☀ Früh</div><div class="time-item">Check-out & Frühstück</div><div class="time-sub">Letztes AI-Buffet genießen</div></div><div class="time-block"><div class="time-label">🕐 Vormittag</div><div class="time-item">Transfer AYT & Abflug</div><div class="time-sub">Direktflug ~3,5 h zurück nach DUS</div></div><div class="time-block"><div class="time-label">🌙 Ankunft</div><div class="time-item">Ankunft DUS nachmittags</div><div class="time-sub">Kein Jetlag · entspannt nach Hause</div></div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ PORTUGAL ═══════════════════ -->
+  <div id="pane-portugal" class="pane" role="tabpanel">
+    <div class="dest-header">
+      <div>
+        <div class="dest-badge badge-blue">🏰 Portugal · 1.–7. Oktober</div>
+        <div class="dest-title">Portugal – Lissabon & Umgebung</div>
+        <div class="dest-sub">Entspannung · Kultur · Lissabon / Sintra / Cascais · kein Visum nötig</div>
+      </div>
+      <div class="budget-pill">ca. 670–970 € / Person</div>
+    </div>
+    <div class="subtabs">
+      <button class="subtab-btn active" onclick="showSub('portugal','info',this)">Übersicht</button>
+      <button class="subtab-btn" onclick="showSub('portugal','tage',this)">Tagesplan</button>
+    </div>
+    <div id="sub-portugal-info" class="subpane active">
+      <div class="grid2">
+        <div class="card">
+          <div class="card-title">Budget pro Person</div>
+          <div class="price-row"><span>Flug DUS → LIS (Hin+Rück)</span><span class="price-val">150–300 €</span></div>
+          <div class="price-row"><span>Unterkunft 7 Nächte</span><span class="price-val">200–350 €</span></div>
+          <div class="price-row"><span>Transport (Metro, Tram, Zug)</span><span class="price-val">ca. 50 €</span></div>
+          <div class="price-row"><span>Essen & Restaurants</span><span class="price-val">ca. 160 €</span></div>
+          <div class="price-row"><span>Eintrittsgelder / Ausflüge</span><span class="price-val">ca. 60 €</span></div>
+          <div class="price-row"><span>Sonstiges</span><span class="price-val">ca. 50 €</span></div>
+          <div class="total-row"><span>Gesamt ca.</span><span>670–970 €</span></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Klima – Lissabon Oktober</div>
+          <div class="chart-wrap"><canvas id="chartPortugal" aria-label="Klimadiagramm Lissabon Jahresverlauf"></canvas></div>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <div class="card-title">Vor- & Nachteile</div>
+          <div class="pro-con" style="margin-top:4px">
+            <div class="pro">Kulturreiche Hauptstadt Europas</div><div class="con">Flug Oktober etwas teurer</div>
+            <div class="pro">Perfektes Herbst-Reiseklima</div><div class="con">Unterkunft aus Budget</div>
+            <div class="pro">Preiswert vor Ort</div><div class="con">Kein All Inclusive</div>
+            <div class="pro">Direktflug ~3 h, kein Visum</div><div class="con">Manche Strände schon kühl</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Sehenswürdigkeiten</div>
+          <div class="list-item"><span class="list-icon">⛪</span><div><div class="list-name">Jerónimos-Kloster & Turm von Belém</div><div class="list-sub">UNESCO · Eintritt je ca. 10 €</div></div></div>
+          <div class="list-item"><span class="list-icon">🚋</span><div><div class="list-name">Tram 28 durch Alfama</div><div class="list-sub">3 € Ticket · historisch</div></div></div>
+          <div class="list-item"><span class="list-icon">🏰</span><div><div class="list-name">Sintra – Palácio da Pena</div><div class="list-sub">Märchenschloss · Tagestour · ca. 14 €</div></div></div>
+          <div class="list-item"><span class="list-icon">🌊</span><div><div class="list-name">Cascais & Cabo da Roca</div><div class="list-sub">Westlichster Punkt Europas</div></div></div>
+          <div class="list-item"><span class="list-icon">🎵</span><div><div class="list-name">Fado-Abend in Alfama</div><div class="list-sub">Meist inkl. Abendessen ~35 €</div></div></div>
+        </div>
+      </div>
+      <div class="section-label">Unterkünfte Lissabon</div>
+      <div class="hotel-card"><div class="hotel-name">Bairro Alto Hotel ★★★★★</div><div class="hotel-meta">Chiado · Design-Boutique-Hotel mit Dachterrasse</div><div class="hotel-price">ca. 200–280 € / Nacht (2P) · Luxus-Segment</div></div>
+      <div class="hotel-card"><div class="hotel-name">Memmo Alfama ★★★★</div><div class="hotel-meta">Alfama · Infinity-Pool, Castelo-Blick</div><div class="hotel-price">ca. 130–200 € / Nacht (2P) · sehr empfohlen</div></div>
+      <div class="hotel-card"><div class="hotel-name">Hotel Budget-Option (Baixa-Chiado)</div><div class="hotel-meta">zentral · sauber · günstig</div><div class="hotel-price">ca. 70–100 € / Nacht (2P)</div></div>
+      <div class="section-label">Restaurants & Kultur</div>
+      <div class="card">
+        <div class="list-item"><span class="list-icon">🍽</span><div><div class="list-name">Time Out Market Lissabon</div><div class="list-sub">Cais do Sodré · ab 8 € · Foodhall der Extraklasse</div></div></div>
+        <div class="list-item"><span class="list-icon">🐟</span><div><div class="list-name">A Cevicheria</div><div class="list-sub">Top-Ceviche & Seafood · Principe Real · modern-kreativ</div></div></div>
+        <div class="list-item"><span class="list-icon">🍷</span><div><div class="list-name">Solar dos Presuntos</div><div class="list-sub">Klassische portugiesische Küche seit 1974</div></div></div>
+        <div class="list-item"><span class="list-icon">🫒</span><div><div class="list-name">Taberna da Rua das Flores</div><div class="list-sub">Petiscos (port. Tapas) · Chiado · mittleres Preisniveau</div></div></div>
+      </div>
+      <div class="tip-box">💡 <strong>Oktober-Tipp:</strong> Lissabon im Oktober = angenehme 20–22 °C, wenig Touristen. Sintra-Ausflug früh buchen – sehr beliebt. Lissabon-Card für Transport empfohlen.</div>
+    </div>
+    <div id="sub-portugal-tage" class="subpane">
+      <div class="tip-box" style="margin-bottom:1.5rem">🚋 <strong>Transport-Tipp:</strong> Lissabon-Card (24/48/72 h) kaufen – inkl. Metro & Tram. Für Sintra & Cascais: Zug ab Rossio / Cais do Sodré (~2 €).</div>
+      <div class="day-grid">
+        <div class="day-card"><div class="day-header" onclick="toggleDay(this)"><span class="day-num">Mi. 1. Okt.</span><span class="day-title">Anreise & Chiado</span><span class="day-type type-transfer">Transfer</span><span class="chevron open">▾</span></div><div class="day-body"><div class="time-block"><div class="time-label">☀ Vormittag</div><div class="time-item">Abflug DUS → LIS</div><div class="time-sub">Direktflug ~3 h · Ankunft mittags</div></div><div class="time-block"><div class="time-label">🕐 Nachmittag</div><div class="time-item">Check-in & Stadterkundung</div><div class="time-sub">Chiado-Viertel · Praça do Comércio · erster Pastel de Nata</div></div><div class="time-block"><div class="time-label">🌙 Abend</div><div class="time-item">Time Out Market</div><div class="time-sub">Perfekt zum Ankommen · große Auswahl · Cais do Sodré</div></div></div></div>
+        <div class="day-card"><div class="day-header" onclick="toggleDay(this)"><span class="day-num">Do. 2. Okt.</span><span class="day-title">Alfama & Fado</span><span class="day-type type-culture">Kultur</span><span class="chevron open">▾</span></div><div class="day-body"><div class="time-block"><div class="time-label">☀ Vormittag</div><div class="time-item">Castelo de São Jorge</div><div class="time-sub">ca. 15 € · Panoramablick über Lissabon · maurische Burg</div></div><div class="time-block"><div class="time-label">🕐 Nachmittag</div><div class="time-item">Tram 28 & Alfama</div><div class="time-sub">Ikonische Straßenbahn · 3 € · Miradouro Portas do Sol</div></div><div class="time-block"><div class="time-label">🌙 Abend</div><div class="time-item">Fado-Abend in Alfama</div><div class="time-sub">Reservierung empfohlen · inkl. Abendessen ~35 € · Herzstück Lissabons</div></div></div></div>
+        <div class="day-card"><div class="day-header" onclick="toggleDay(this)"><span class="day-num">Fr. 3. Okt.</span><span class="day-title">Belém & Kulturviertel</span><span class="day-type type-culture">Kultur</span><span class="chevron open">▾</span></div><div class="day-body"><div class="time-block"><div class="time-label">☀ Vormittag</div><div class="time-item">Jerónimos-Kloster & Turm de Belém</div><div class="time-sub">UNESCO · ~10 & 6 € · Pastéis de Belém nicht verpassen</div></div><div class="time-block"><div class="time-label">🕐 Nachmittag</div><div class="time-item">LX Factory</div><div class="time-sub">Kreativkomplex · Shops · Cafés · Street Art · Freitags best</div></div><div class="time-block"><div class="time-label">🌙 Abend</div><div class="time-item">Solar dos Presuntos</div><div class="time-sub">Klassische portugiesische Küche · Reservierung empfohlen</div></div></div></div>
+        <div class="day-card"><div class="day-header" onclick="toggleDay(this)"><span class="day-num">Sa. 4. Okt.</span><span class="day-title">Sintra – Märchentag</span><span class="day-type type-nature">Ausflug</span><span class="chevron open">▾</span></div><div class="day-body"><div class="time-block"><div class="time-label">☀ Früh</div><div class="time-item">Zug nach Sintra (Rossio Bf.)</div><div class="time-sub">~40 min · ca. 2 € · früh starten wegen Andrang</div></div><div class="time-block"><div class="time-label">🕐 Ganztägig</div><div class="time-item">Palácio da Pena & Altstadt</div><div class="time-sub">Märchenschloss · ca. 14 € · Busshuttle vom Bahnhof · Gassen & Süßigkeiten</div></div><div class="time-block"><div class="time-label">🌙 Abend</div><div class="time-item">Rückkehr Lissabon</div><div class="time-sub">Taberna da Rua das Flores · Petiscos zum Abend</div></div></div></div>
+        <div class="day-card"><div class="day-header" onclick="toggleDay(this)"><span class="day-num">So. 5. Okt.</span><span class="day-title">Cascais & Cabo da Roca</span><span class="day-type type-nature">Küste</span><span class="chevron open">▾</span></div><div class="day-body"><div class="time-block"><div class="time-label">☀ Vormittag</div><div class="time-item">Zug nach Cascais</div><div class="time-sub">~40 min ab Cais do Sodré · schöne Küstenstrecke · hübscher Fischerort</div></div><div class="time-block"><div class="time-label">🕐 Nachmittag</div><div class="time-item">Cabo da Roca</div><div class="time-sub">Westlichster Punkt Kontinentaleuropas · Bus 403 ab Cascais · dramatische Klippen</div></div><div class="time-block"><div class="time-label">🌙 Abend</div><div class="time-item">Principe Real & A Cevicheria</div><div class="time-sub">Stilvolles Viertel · Top-Abendessen</div></div></div></div>
+        <div class="day-card"><div class="day-header" onclick="toggleDay(this)"><span class="day-num">Mo. 6. Okt.</span><span class="day-title">Freier Tag & Entspannung</span><span class="day-type type-relax">Relax</span><span class="chevron open">▾</span></div><div class="day-body"><div class="time-block"><div class="time-label">☀ Vormittag</div><div class="time-item">Slow Morning Chiado</div><div class="time-sub">Café · Zeitungen · Flanieren auf dem Markt</div></div><div class="time-block"><div class="time-label">🕐 Nachmittag</div><div class="time-item">Museu Nacional do Azulejo</div><div class="time-sub">Portugiesische Kachelkunst · bezaubernd · ca. 5 €</div><div class="time-item">Souvenirs & Mitbringsel</div><div class="time-sub">Konserven · Olivenöl · Weinauswahl</div></div><div class="time-block"><div class="time-label">🌙 Abend</div><div class="time-item">Abschlussabend Bairro Alto</div><div class="time-sub">Letztes Abendessen · Ginjinha probieren · Abend genießen</div></div></div></div>
+        <div class="day-card"><div class="day-header" onclick="toggleDay(this)"><span class="day-num">Di. 7. Okt.</span><span class="day-title">Rückreise nach Düsseldorf</span><span class="day-type type-transfer">Transfer</span><span class="chevron open">▾</span></div><div class="day-body"><div class="time-block"><div class="time-label">☀ Früh</div><div class="time-item">Check-out & letzter Pastel</div><div class="time-sub">Koffer · Metro zum Flughafen</div></div><div class="time-block"><div class="time-label">🕐 Vormittag</div><div class="time-item">Abflug LIS → DUS</div><div class="time-sub">Direktflug ~3 h</div></div><div class="time-block"><div class="time-label">🌙 Ankunft</div><div class="time-item">Ankunft DUS nachmittags</div><div class="time-sub">Kein Jetlag · entspannt nach Hause</div></div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ VERGLEICH ═══════════════════ -->
+  <div id="pane-compare" class="pane" role="tabpanel">
+    <div style="margin-bottom:1.5rem">
+      <div style="font-family:var(--font-display);font-size:1.5rem;font-weight:400;margin-bottom:4px">Alle 4 Reiseziele im Vergleich</div>
+      <div style="font-size:13px;color:var(--text-muted)">2 Personen · Anfang Oktober · 7 Tage ab Düsseldorf · 1.000 € / Person Budget</div>
+    </div>
+    <div class="compare-grid">
+      <div class="comp-card"><div class="comp-dest">🗽 New York</div><div class="comp-num">770–970</div><div class="comp-unit">€ / Person</div></div>
+      <div class="comp-card"><div class="comp-dest">🏛 Korfu</div><div class="comp-num">610–880</div><div class="comp-unit">€ / Person</div></div>
+      <div class="comp-card winner"><div class="winner-tag">Günstigste Option</div><div class="comp-dest">🌊 Türkei AI</div><div class="comp-num">670–950</div><div class="comp-unit">€ / Person</div></div>
+      <div class="comp-card"><div class="comp-dest">🏰 Portugal</div><div class="comp-num">670–970</div><div class="comp-unit">€ / Person</div></div>
+    </div>
+    <div class="card" style="margin-bottom:1.5rem;overflow-x:auto">
+      <table class="compare-table">
+        <thead><tr><th>Kriterium</th><th>New York</th><th>Korfu</th><th>Türkei AI</th><th>Portugal</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Flug (Hin+Rück pp)</strong></td><td>450–650 €</td><td>80–200 €</td><td>120–250 €</td><td>150–300 €</td></tr>
+          <tr><td><strong>Flugdauer</strong></td><td>~9 h</td><td>~2,5 h</td><td>~3,5 h</td><td>~3 h</td></tr>
+          <tr><td><strong>Unterkunft</strong></td><td><span class="tag tag-green">Vorhanden (Hyatt)</span></td><td><span class="tag tag-amber">Budget nötig</span></td><td><span class="tag tag-amber">Budget nötig</span></td><td><span class="tag tag-amber">Budget nötig</span></td></tr>
+          <tr><td><strong>Oktober-Klima</strong></td><td>14–19 °C, herbstlich</td><td>22 °C, Regen möglich</td><td>25 °C, sonnig</td><td>21 °C, mild</td></tr>
+          <tr><td><strong>Verpflegung</strong></td><td>Selbst organisiert</td><td>Selbst organisiert</td><td><span class="tag tag-green">All Inclusive</span></td><td>Selbst organisiert</td></tr>
+          <tr><td><strong>Erholungsfaktor</strong></td><td>★★★☆☆</td><td>★★★★☆</td><td>★★★★★</td><td>★★★★☆</td></tr>
+          <tr><td><strong>Kulturfaktor</strong></td><td>★★★★★</td><td>★★★☆☆</td><td>★★☆☆☆</td><td>★★★★★</td></tr>
+          <tr><td><strong>Budget-Spielraum</strong></td><td><span class="tag tag-red">Knapp</span></td><td><span class="tag tag-green">Gut</span></td><td><span class="tag tag-green">Gut</span></td><td><span class="tag tag-amber">Moderat</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="section-label">Klimavergleich Oktober</div>
+    <div class="card" style="margin-bottom:1.5rem">
+      <div class="chart-wrap" style="height:220px"><canvas id="chartCompare" aria-label="Temperaturvergleich Oktober aller 4 Destinationen"></canvas></div>
+    </div>
+    <div class="section-label">Empfehlung nach Reisetyp</div>
+    <div class="rec-grid">
+      <div class="rec-card"><div class="rec-label">Entspannung & Sonne</div><div class="rec-text">→ <strong>Türkei AI</strong> – bestes Klima (25 °C), günstigster Gesamtpreis, null Planungsaufwand.</div></div>
+      <div class="rec-card"><div class="rec-label">Kultur & Stadtgefühl</div><div class="rec-text">→ <strong>New York</strong> ist einmalig, oder <strong>Portugal</strong> als kulturreiche europäische Alternative.</div></div>
+      <div class="rec-card"><div class="rec-label">Bester Budgetspielraum</div><div class="rec-text">→ <strong>Korfu</strong> – günstigste Flüge, preiswert vor Ort. Anfang Oktober buchen wegen Regen-Risiko.</div></div>
+      <div class="rec-card"><div class="rec-label">Einmaliges Erlebnis</div><div class="rec-text">→ <strong>New York im Oktober</strong> – goldener Herbst, ESTA vorhanden, Hyatt-Unterkunft. Jetzt oder nie.</div></div>
+    </div>
+  </div>
+
+</div>
+
+<footer class="site-footer">
+  Reiseplanung Oktober 2025 · Alle Preise sind Richtwerte und können je nach Buchungszeitpunkt variieren · Stand: Juni 2026
+</footer>
+
+<script>
+// ── TAB NAVIGATION ──────────────────────────────────────────
+function show(id, btn) {
+  document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(t => t.classList.remove('active'));
+  document.getElementById('pane-' + id).classList.add('active');
+  btn.classList.add('active');
+  if (!window.chartsInited) { window.chartsInited = true; initCharts(); }
+}
+
+function showSub(dest, sub, btn) {
+  var prefix = 'sub-' + dest + '-';
+  document.querySelectorAll('[id^="' + prefix + '"]').forEach(p => p.classList.remove('active'));
+  var stabs = btn.closest('.subtabs');
+  if (stabs) stabs.querySelectorAll('.subtab-btn').forEach(t => t.classList.remove('active'));
+  var el = document.getElementById(prefix + sub);
+  if (el) el.classList.add('active');
+  btn.classList.add('active');
+}
+
+function toggleDay(header) {
+  var body = header.nextElementSibling;
+  var chev = header.querySelector('.chevron');
+  if (body.classList.contains('collapsed')) {
+    body.classList.remove('collapsed');
+    if (chev) chev.classList.add('open');
+  } else {
+    body.classList.add('collapsed');
+    if (chev) chev.classList.remove('open');
+  }
+}
+
+// ── CHARTS ──────────────────────────────────────────────────
+var months = ['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
+
+function makeClimate(id, temps, rain) {
+  var c = document.getElementById(id);
+  if (!c) return;
+  new Chart(c, {
+    type: 'bar',
+    data: {
+      labels: months,
+      datasets: [
+        { type: 'line', label: 'Temp °C', data: temps, borderColor: '#c4733a', backgroundColor: 'transparent', borderWidth: 2, pointRadius: 3, pointBackgroundColor: '#c4733a', yAxisID: 'y', tension: 0.3 },
+        { type: 'bar', label: 'Regentage', data: rain, backgroundColor: months.map((_, i) => i === 9 ? '#3a6fc4' : 'rgba(58,111,196,0.3)'), yAxisID: 'y2', barPercentage: 0.6 }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: { label: ctx => ctx.dataset.label + ': ' + (ctx.dataset.label === 'Temp °C' ? ctx.raw + '°C' : ctx.raw + ' Tage') } }
+      },
+      scales: {
+        x: { ticks: { font: { size: 11 }, color: '#a09890' }, grid: { display: false } },
+        y: { position: 'left', title: { display: true, text: '°C', font: { size: 11 } }, ticks: { font: { size: 11 }, color: '#c4733a' }, grid: { color: 'rgba(0,0,0,0.06)' }, min: 0, max: 35 },
+        y2: { position: 'right', title: { display: true, text: 'Regentage', font: { size: 11 } }, ticks: { font: { size: 11 }, color: '#3a6fc4' }, grid: { display: false }, min: 0, max: 20 }
+      }
+    }
+  });
+}
+
+function initCharts() {
+  makeClimate('chartNyc',     [2,3,7,13,19,24,28,27,23,17,11,4],   [9,9,10,11,12,11,11,10,9,10,10,10]);
+  makeClimate('chartKorfu',   [10,11,13,16,20,25,28,27,24,20,16,12],[15,13,12,8,5,2,1,1,4,10,14,17]);
+  makeClimate('chartTuerkei', [9,10,12,16,21,26,30,30,26,22,16,11], [10,9,7,5,4,2,1,1,3,7,10,11]);
+  makeClimate('chartPortugal',[12,13,14,16,18,21,24,24,22,19,15,12],[12,10,9,8,7,4,2,2,4,8,12,13]);
+
+  var cc = document.getElementById('chartCompare');
+  if (!cc) return;
+  new Chart(cc, {
+    type: 'bar',
+    data: {
+      labels: ['New York', 'Korfu', 'Türkei (Antalya)', 'Portugal (Lissabon)'],
+      datasets: [
+        { label: 'Ø Temp. Oktober °C', data: [17,22,25,21], backgroundColor: ['#3a8c5a','#3a8c5a','#b87a20','#3a8c5a'], borderRadius: 6, barPercentage: 0.45 },
+        { label: 'Ø Regentage Oktober', data: [10,10,7,8], backgroundColor: ['rgba(58,111,196,0.4)','rgba(58,111,196,0.4)','rgba(58,111,196,0.25)','rgba(58,111,196,0.4)'], borderRadius: 6, barPercentage: 0.45 }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { position: 'top', labels: { font: { size: 12 }, boxWidth: 12 } } },
+      scales: {
+        x: { ticks: { font: { size: 13 }, color: '#6b6560' }, grid: { display: false } },
+        y: { ticks: { font: { size: 11 } }, grid: { color: 'rgba(0,0,0,0.06)' }, title: { display: true, text: 'Temperatur °C / Regentage', font: { size: 11 } } }
+      }
+    }
+  });
+}
+
+// Init charts on first load for active pane
+window.addEventListener('DOMContentLoaded', function() {
+  window.chartsInited = true;
+  initCharts();
+});
+</script>
+</body>
+</html>
